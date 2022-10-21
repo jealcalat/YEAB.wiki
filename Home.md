@@ -40,3 +40,6 @@ bps <- low1_s1_high_s2_low2(r_times = r_times, trial_duration = 180)
 <div align="center">
  <img src="https://github.com/jealcalat/start_stop_peak_procedure/blob/main/peak_trial_with_start_stop.svg" width="450">
 </div>
+
+### Data processing of MED raw files
+
