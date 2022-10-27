@@ -15,6 +15,20 @@ devtools::install_github('jealcalat/YEAB')
 library(YEAB)
 ```
 
+A prompt can ask you something like
+
+```
+These packages have more recent versions available.
+It is recommended to update all of them.
+Which would you like to update?
+
+1: All                                 
+2: CRAN packages only                  
+3: None  
+```
+
+Chose 3 is recommended (don't update any package).
+
 ## Examples
 
 ### Individual trial analysis in the peak procedure
