@@ -27,7 +27,7 @@ Which would you like to update?
 3: None  
 ```
 
-Chose 3 is recommended (don't update any package).
+Choose 3 is recommended (don't update any package).
 
 ## Examples
 
@@ -57,3 +57,31 @@ bps <- low1_s1_high_s2_low2(r_times = r_times, trial_duration = 180)
 
 ### Data processing of MED raw files
 
+`YEAB` have some functions to process raw data from MED operant boxes. By now, the only function available and documented is called `read_med`. To used, the raw data should have the format `event.time`, and stored in one variable (for example, `C`). I have only tested this function with raw data files with 5 columns, but it should work for any number of columns. 
+
+For testing it, I included a raw data file from an actual experiment.
+
+```r
+# read raw data from MED
+data("fi60_raw_from_med")
+# see first 10 lines
+head(fi60_raw_from_med, 10)
+# now write the data as txt or any extension
+writeLines(fi60_raw_from_med, "fi60_raw.txt")
+file_name <- "fi60_raw.txt"
+path_to_save <- getwd() # change to something like "data/processed/"
+fi60_processed <- read_med(fname = file_name, save_file = TRUE, path_save = path_to_save, col_r = "C:", out = TRUE)
+head(fi60_processed)
+```
+
+The final line should prompt the following:
+
+```csv
+   time event
+17   39    12
+18   70    12
+19  155    11
+20  272    11
+21  307    11
+22  377    12
+```
