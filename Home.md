@@ -12,7 +12,6 @@ Install the package using devtools
 
 ```r
 devtools::install_github('jealcalat/YEAB')
-library(YEAB)
 ```
 
 A prompt can ask you something like
@@ -27,7 +26,13 @@ Which would you like to update?
 3: None  
 ```
 
-Choose 3 is recommended (don't update any package).
+Choose 3 is recommended (don't update any package). 
+
+To use `YEAB` just load it with
+
+```r
+library(YEAB)
+```
 
 ## Examples
 
@@ -49,11 +54,36 @@ Now apply the algorithm
 
 ```r
 bps <- low1_s1_high_s2_low2(r_times = r_times, trial_duration = 180)
+bps
+# results:
+#  start stop spread       r2  mid        r1        r3
+#1  44.2 89.4   45.2 2.212389 66.8 0.0678733 0.3311258
 ```
+
+The estimated _start_ and _stop_ times in this specific example are shown in dashed red lines in the following figure. The mid point (the peak time in the timing lingo) is shown in black.
 
 <div align="center">
  <img src="https://github.com/jealcalat/start_stop_peak_procedure/blob/main/peak_trial_with_start_stop.svg" width="450">
 </div>
+
+The figure can be reproduced with the following code
+
+```r
+par(mar = c(4, 4.5, 1, 1))
+plot(
+     density(
+     r_times,
+     adjust = 0.8,
+     from = 0,
+     to = 180
+     ),
+           main = "",
+           ylab = expression(italic(p(t[R]))),
+           xlab = "time in peak trial"
+         )
+         abline(v = 60, lty = 2)
+         abline(v = c(bps$start, bps$stop), col = 2, lty = 2, lwd = 2)
+```
 
 ### Data processing of MED raw files
 
